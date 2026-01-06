@@ -71,6 +71,28 @@ function escapeHtml(text: string): string {
 }
 
 /**
+ * Copy text to clipboard
+ */
+async function copyToClipboard(text: string, button: HTMLButtonElement): Promise<void> {
+    try {
+        await navigator.clipboard.writeText(text);
+        const originalText = button.textContent;
+        button.textContent = '✅';
+        button.classList.add('copy-success');
+        setTimeout(() => {
+            button.textContent = originalText;
+            button.classList.remove('copy-success');
+        }, 2000);
+    } catch (err) {
+        console.error('Failed to copy: ', err);
+        button.textContent = '❌';
+        setTimeout(() => {
+            button.textContent = '📋';
+        }, 2000);
+    }
+}
+
+/**
  * Add header to ignore list
  */
 async function addToIgnoreList(headerName: string): Promise<void> {
@@ -108,11 +130,21 @@ function createFindingElement(finding: HeaderFinding): HTMLLIElement {
     <div class="finding-header">
       <span class="finding-name">${escapeHtml(finding.name)}</span>
       <span class="finding-badge ${badgeClass}">${reasonLabel}</span>
-      <button class="ignore-btn" title="Ignore this header">✕</button>
+      <div class="finding-actions">
+        <button class="copy-btn" title="Copy to clipboard">📋</button>
+        <button class="ignore-btn" title="Ignore this header">✕</button>
+      </div>
     </div>
     <div class="finding-value">${escapeHtml(finding.value)}</div>
     <div class="finding-url" title="${escapeHtml(finding.url)}">${truncateUrl(finding.url)}</div>
   `;
+
+    // Add click handler for copy button
+    const copyBtn = li.querySelector('.copy-btn') as HTMLButtonElement;
+    copyBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        copyToClipboard(`${finding.name}: ${finding.value}`, copyBtn);
+    });
 
     // Add click handler for ignore button
     const ignoreBtn = li.querySelector('.ignore-btn');

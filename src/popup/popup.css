@@ -191,6 +191,13 @@ body {
   flex-shrink: 0;
 }
 
+.finding-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.copy-btn,
 .ignore-btn {
   background: none;
   border: none;
@@ -203,9 +210,18 @@ body {
   flex-shrink: 0;
 }
 
+.copy-btn:hover {
+  background: rgba(0, 217, 255, 0.2);
+  color: #00d9ff;
+}
+
 .ignore-btn:hover {
   background: rgba(239, 68, 68, 0.2);
   color: #ef4444;
+}
+
+.copy-success {
+  color: #10b981 !important;
 }
 
 .badge-hiring {
