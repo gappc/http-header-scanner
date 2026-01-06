@@ -1,0 +1,17 @@
+{
+  "name": "http-header-scanner",
+  "version": "1.0.0",
+  "description": "Browser extension to scan HTTP response headers for unusual keys/values and hidden hiring content",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "tsc && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^25.0.3",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12"
+  }
+}

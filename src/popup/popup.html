@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-row">
+        <h1>🔍 Header Scanner</h1>
+        <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+      <p class="subtitle">Unusual headers & hidden easter eggs</p>
+    </header>
+
+    <!-- Main View -->
+    <div id="main-view">
+      <div id="loading" class="loading">
+        <span class="spinner"></span> Scanning...
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">📭</div>
+        <p>No unusual headers found</p>
+        <p class="hint">Browse some websites to discover hidden content!</p>
+      </div>
+
+      <div id="findings-container" class="findings-container hidden">
+        <div class="findings-header">
+          <span id="findings-count" class="findings-count">0 findings</span>
+          <button id="clear-btn" class="clear-btn">Clear</button>
+        </div>
+        <ul id="findings-list" class="findings-list"></ul>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div id="settings-view" class="hidden">
+      <div class="settings-header">
+        <button id="back-btn" class="icon-btn" title="Back">←</button>
+        <h2>Ignored Headers</h2>
+      </div>
+      
+      <div id="ignore-empty" class="empty-state">
+        <div class="empty-icon">📝</div>
+        <p>No ignored headers</p>
+        <p class="hint">Click the × on headers to add them here</p>
+      </div>
+      
+      <ul id="ignore-list" class="ignore-list hidden"></ul>
+    </div>
+  </div>
+
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>
